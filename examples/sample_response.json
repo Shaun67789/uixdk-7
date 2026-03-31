@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "data": {
+    "username": "instagram",
+    "full_name": "Instagram",
+    "biography": "Discover what's next on Instagram ✨",
+    "followers": 650000000,
+    "followees": 80,
+    "mediacount": 7400,
+    "is_verified": true,
+    "is_private": false,
+    "profile_pic_url_hd": "https://scontent.cdninstagram.com/v/sample.jpg",
+    "recent_posts": [
+      {
+        "shortcode": "CzABCD123",
+        "likes": 125400,
+        "comments": 850,
+        "is_video": false
+      }
+    ]
+  }
+}

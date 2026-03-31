@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaTool Premium Dashboard</title>
+    <meta name="description" content="Advanced Instagram profile, story, followers and media downloader tool.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="app-container">
+        <header class="glass-header">
+            <div class="logo">
+                <i class="fa-brands fa-instagram"></i>
+                <h1>Insta<span>Tool</span></h1>
+            </div>
+            <nav class="nav-links">
+                <a href="/docs" target="_blank"><i class="fa-solid fa-book"></i> API Docs</a>
+                <div class="auth-status" id="authStatusIndicator">
+                    <span class="dot offline"></span> Not Logged In
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+
+            <!-- Login Section -->
+            <section class="glass-card auth-section" id="authSection">
+                <div class="auth-header">
+                    <i class="fa-brands fa-instagram auth-icon"></i>
+                    <h2>Account Access</h2>
+                    <p>Login with your Instagram credentials to unlock all features including stories, followers, and more.</p>
+                </div>
+                <form id="loginForm" novalidate>
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="ig_username" placeholder="Instagram Username" autocomplete="username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="ig_password" placeholder="Password" autocomplete="current-password" required>
+                    </div>
+                    <div id="otp-container" class="otp-section hidden">
+                        <div class="otp-notice">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span id="otp-notice-text">Instagram sent a verification code to your email/SMS.</span>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <input type="text" id="ig_otp" placeholder="Enter 6-digit verification code" maxlength="6" autocomplete="one-time-code" inputmode="numeric">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" id="loginBtn">
+                        <i class="fa-solid fa-spinner fa-spin hidden" id="loginLoader"></i>
+                        <span class="btn-text">Authenticate Securely</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <div id="loginMsg" class="msg-box hidden"></div>
+                </form>
+            </section>
+
+            <!-- Tools Section -->
+            <section class="glass-card tools-section hidden" id="toolsSection">
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="profile"><i class="fa-solid fa-id-card"></i> Profile</button>
+                    <button class="tab-btn" data-target="stories"><i class="fa-solid fa-circle-play"></i> Stories</button>
+                    <button class="tab-btn" data-target="media"><i class="fa-solid fa-download"></i> Media</button>
+                    <button class="tab-btn" data-target="followers"><i class="fa-solid fa-users"></i> Followers</button>
+                    <button class="tab-btn" data-target="following"><i class="fa-solid fa-user-plus"></i> Following</button>
+                </div>
+
+                <div class="tab-content">
+
+                    <!-- Profile Tab -->
+                    <div class="tab-pane active" id="profile">
+                        <h3 class="pane-title"><i class="fa-solid fa-id-card"></i> Advanced Profile Intelligence</h3>
+                        <div class="search-bar">
+                            <input type="text" id="target_username" placeholder="Enter any public username...">
+                            <button id="fetchProfileBtn" class="btn-action"><i class="fa-solid fa-magnifying-glass"></i> Inspect</button>
+                        </div>
+                        <div id="profileResult" class="result-area"></div>
+                    </div>
+
+                    <!-- Stories Tab -->
+                    <div class="tab-pane hidden" id="stories">
+                        <h3 class="pane-title"><i class="fa-solid fa-circle-play"></i> Active Story Extraction</h3>
+                        <div class="info-banner"><i class="fa-solid fa-circle-info"></i> Login required to view stories from private accounts.</div>
+                        <div class="search-bar">
+                            <input type="text" id="story_target_username" placeholder="Enter username...">
+                            <button id="fetchStoriesBtn" class="btn-action"><i class="fa-solid fa-radar"></i> Scan</button>
+                        </div>
+                        <div id="storiesResult" class="result-area"></div>
+                    </div>
+
+                    <!-- Media Tab -->
+                    <div class="tab-pane hidden" id="media">
+                        <h3 class="pane-title"><i class="fa-solid fa-download"></i> Post & Reel Downloader</h3>
+                        <div class="search-bar">
+                            <input type="text" id="post_url" placeholder="Paste Instagram post/reel URL here...">
+                            <button id="fetchMediaBtn" class="btn-action"><i class="fa-solid fa-bolt"></i> Extract</button>
+                        </div>
+                        <div id="mediaResult" class="result-area"></div>
+                    </div>
+
+                    <!-- Followers Tab -->
+                    <div class="tab-pane hidden" id="followers">
+                        <h3 class="pane-title"><i class="fa-solid fa-users"></i> Followers List</h3>
+                        <div class="info-banner"><i class="fa-solid fa-lock"></i> Requires login. Only works on public accounts or accounts you follow.</div>
+                        <div class="search-bar">
+                            <input type="text" id="followers_username" placeholder="Enter username...">
+                            <select id="followers_limit" class="select-input">
+                                <option value="10">10 followers</option>
+                                <option value="20" selected>20 followers</option>
+                                <option value="50">50 followers</option>
+                            </select>
+                            <button id="fetchFollowersBtn" class="btn-action"><i class="fa-solid fa-list"></i> Fetch</button>
+                        </div>
+                        <div id="followersResult" class="result-area"></div>
+                    </div>
+
+                    <!-- Following Tab -->
+                    <div class="tab-pane hidden" id="following">
+                        <h3 class="pane-title"><i class="fa-solid fa-user-plus"></i> Following List</h3>
+                        <div class="info-banner"><i class="fa-solid fa-lock"></i> Requires login. Only works on public accounts or accounts you follow.</div>
+                        <div class="search-bar">
+                            <input type="text" id="following_username" placeholder="Enter username...">
+                            <select id="following_limit" class="select-input">
+                                <option value="10">10 accounts</option>
+                                <option value="20" selected>20 accounts</option>
+                                <option value="50">50 accounts</option>
+                            </select>
+                            <button id="fetchFollowingBtn" class="btn-action"><i class="fa-solid fa-list"></i> Fetch</button>
+                        </div>
+                        <div id="followingResult" class="result-area"></div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
